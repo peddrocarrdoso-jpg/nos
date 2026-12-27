@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sofia e Pedro 🌋</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1b3f;color:#eaf2ff;font:18px/1.6 Georgia,serif;text-align:center}
+header{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px;position:relative;overflow:hidden}
+.estrela{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:brilho 3s infinite alternate}
+@keyframes brilho{from{opacity:.2}to{opacity:1}}
+h1{font-size:2.7rem;line-height:1.2;margin:0 0 12px}
+section{max-width:600px;margin:auto;padding:36px 24px}
+.numero{font-size:1.4rem;font-weight:bold;color:#8fc4ff}
+img{width:100%;border-radius:16px;margin:10px 0;display:block}
+.card{background:#16305f;border-radius:16px;padding:20px;margin:16px 0;text-align:left}
+button{background:#8fc4ff;color:#0b1b3f;border:0;border-radius:99px;padding:16px 28px;font:inherit;font-weight:bold}
+</style>
+</head>
+<body>
+<header id="ceu">
+<h1>Sofia e Pedro</h1>
+<p>Juntos há</p>
+<div id="tempo" class="numero"></div>
+<p>🌋</p>
+</header>
+
+<section>
+<h2>Nossa história</h2>
+<div class="card"><b>Nos corredores da escola</b><br>A gente já se conhecia, mas foi ali que reparamos de verdade um no outro. O resto é complicado, e só a gente sabe.</div>
+<div class="card"><b>Quando eu percebi</b><br>Antes de a gente ficar pela primeira vez, eu já estava apaixonado por você.</div>
+<div class="card"><b>Sebastião e Dalila</b><br>Eles seguem firmes no namoro santo. Já a gente...</div>
+</section>
+
+<section>
+<h2>Nós dois</h2>
+<img src="foto1.jpg" alt="Sofia e Pedro" onerror="this.remove()">
+<img src="foto2.jpg" alt="Sofia e Pedro" onerror="this.remove()">
+<img src="foto3.jpg" alt="Sofia e Pedro" onerror="this.remove()">
+</section>
+
+<section>
+<h2>Nosso encontro</h2>
+<div id="encontro" class="numero"></div>
+<p>Para te beijar, ficar juntinho, jogar e conversar muito.</p>
+</section>
+
+<section>
+<h2>Uma cartinha para você</h2>
+<button onclick="document.getElementById('carta').hidden=false;this.remove()">Abrir a carta</button>
+<div id="carta" class="card" hidden>
+<p>Sofia,</p>
+<p>Hoje faz um mês que a gente namora. Eu queria estar aí, mas, enquanto dia 18 não chega, fiz este cantinho só nosso, da sua cor favorita.</p>
+<p>Eu amo como você é atenciosa e carinhosa. Amo sua risada e cada expressão que o seu rosto faz. E os seus olhos me apaixonam mais do que um céu estrelado.</p>
+<p>Tem um oceano entre a gente, mas falta pouco.</p>
+<p>Feliz um mês, meu amor. 🌋</p>
+<p>Pedro</p>
+</div>
+</section>
+
+<section>
+<h2>Topa mais um mês comigo?</h2>
+<button onclick="this.textContent='🌋🌋🌋🌋'">YES YES YES YES</button>
+</section>
+
+<script>
+const ceu=document.getElementById("ceu");
+for(let i=0;i<70;i++){
+const e=document.createElement("span");
+e.className="estrela";
+e.style.left=Math.random()*100+"%";
+e.style.top=Math.random()*100+"%";
+e.style.animationDelay=Math.random()*3+"s";
+ceu.appendChild(e);
+}
+const inicio=new Date("2026-11-28T00:00:00-03:00");
+const encontro=new Date("2027-01-18T00:00:00-03:00");
+function atualizar(){
+const s=Math.floor((Date.now()-inicio)/1000);
+document.getElementById("tempo").textContent=Math.floor(s/86400)+" dias, "+Math.floor(s/3600)%24+"h "+Math.floor(s/60)%60+"min "+s%60+"s";
+const d=Math.ceil((encontro-Date.now())/86400000);
+document.getElementById("encontro").textContent=d>1?"Faltam "+d+" dias":d===1?"Falta 1 dia":"Chegou o dia!";
+}
+atualizar();setInterval(atualizar,1000);
+</script>
+</body>
+</html>
